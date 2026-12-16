@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  币安广场直播弹幕助手 (Binance Square Live Danmu Client)
+  Author: 芊羽Wing (https://bnb.fm | https://qianyuwing.com)
+  Copyright (c) 2026 芊羽Wing. All Rights Reserved.
+  Source-Available for Security Audit Only — 未经授权禁止复制、修改、二次打包或商业使用。
+-->
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' assistant-avatar:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><title>币安弹幕助手</title><link rel="stylesheet" href="ui.css"></head>
+<body class="control-page">
+  <div class="app-shell">
+    <header class="brand"><img src="assets/app-icon.png" alt="" width="46" height="46"><div><h1>币安弹幕助手</h1><p>芊羽Wing · 桌面悬浮弹幕</p></div><button type="button" class="text-button draw-button" id="open-draw">抽奖助手 ↗</button></header>
+    <div id="update-banner" class="update-banner" hidden><span class="update-banner-dot" aria-hidden="true"></span><span id="update-banner-text" class="update-banner-text">发现新版本</span><button type="button" id="open-update-dialog" class="update-banner-action">查看更新 ›</button></div>
+    <nav class="tabs" role="tablist" aria-label="助手设置"><button type="button" id="tab-room" role="tab" aria-selected="true" aria-controls="pane-room" data-tab="room">直播间</button><button type="button" id="tab-appearance" role="tab" aria-selected="false" aria-controls="pane-appearance" data-tab="appearance">弹幕外观</button><button type="button" id="tab-tips" role="tab" aria-selected="false" aria-controls="pane-tips" data-tab="tips">打赏提醒</button></nav>
+    <main>
+      <section id="pane-room" role="tabpanel" aria-labelledby="tab-room">
+        <button type="button" class="room-card" id="choose-room"><span id="room-avatar" class="avatar avatar-empty"></span><span class="room-copy"><strong id="room-name">选择你的直播间</strong><small id="room-subtitle">搜索主播 / 输入 ID 或直播链接</small></span><span class="room-action" id="room-action">选择 ›</span></button>
+        <div class="stats"><div><span>在线人数</span><strong id="online">—</strong><small id="online-note">连接直播间后显示</small></div><div><span>本场打赏</span><strong id="tip-total">—</strong><small id="tip-note">连接直播间后显示</small></div></div>
+        <div class="section-heading"><h2>弹幕预览</h2><span id="message-count">最近 300 条</span></div>
+        <div id="preview" class="preview"><div class="empty-state">选一个直播间<br><small>新的弹幕会自动显示在这里</small></div></div>
+      </section>
+      <section id="pane-appearance" role="tabpanel" aria-labelledby="tab-appearance" hidden>
+        <h2 class="settings-heading">把弹幕调到看着舒服</h2>
+        <label class="setting"><span class="setting-label">悬浮窗样式</span><select id="mode"><option value="bubble">独立气泡</option><option value="panel">整块半透明面板</option></select></label>
+        <label class="setting"><span class="setting-label">弹幕字号 <output id="fontSize-value">22 px</output></span><input id="fontSize" type="range" min="14" max="48" value="22"></label>
+        <label class="setting"><span class="setting-label">背景不透明度 <output id="opacity-value">72%</output></span><input id="opacity" type="range" min="0" max="100" value="72"></label>
+        <div class="setting color-settings"><label>昵称颜色<input id="nickColor" type="color" value="#f5c541"></label><label>文字颜色<input id="textColor" type="color" value="#f3f5f7"></label></div>
+        <label class="setting switch"><span>显示观众头像</span><input id="showAvatars" type="checkbox"></label>
+        <label class="setting switch"><span>锁定悬浮窗位置与大小</span><input id="overlay-locked" type="checkbox"></label>
+        <div class="setting"><button type="button" class="secondary-button" id="reset-bounds">恢复悬浮窗位置与大小</button></div>
+      </section>
+      <section id="pane-tips" role="tabpanel" aria-labelledby="tab-tips" hidden>
+        <h2 class="settings-heading">及时看见每一份支持</h2>
+        <label class="setting switch"><span>显示新增打赏</span><input id="tipEnabled" type="checkbox" checked></label>
+        <label class="setting switch"><span>打赏提示音</span><input id="soundEnabled" type="checkbox"></label>
+        <label class="setting"><span class="setting-label">提示音量 <output id="volume-value">40%</output></span><input id="volume" type="range" min="0" max="100" value="40"></label>
+        <label class="setting"><span class="setting-label">大额打赏提醒门槛</span><input id="largeTipThreshold" type="number" min="0" max="1000000" step="0.01" value="50"><small>达到门槛的新增打赏会在悬浮窗顶部停留 6 秒。</small></label>
+        <p class="setting-note">首次连接不提醒历史打赏；同一采集间隔内的多笔打赏可能合并。无法确认打赏者时，只提醒新增总额。</p>
+      </section>
+    </main>
+    <footer class="control-footer"><div class="connection" id="connection"><span class="status-dot"></span><span id="connection-text">等待连接直播间</span></div><div id="notice" role="status" aria-live="polite"></div><div class="main-actions"><button type="button" class="primary-button" id="main-action">选择直播间</button><button type="button" class="secondary-button" id="disconnect" hidden>断开</button></div><div class="test-actions"><button type="button" class="text-button" id="test-chat">测试弹幕</button><button type="button" class="text-button" id="test-tip">测试打赏</button><button type="button" class="text-button" id="open-diagnostics">连接诊断</button><button type="button" class="text-button" id="check-update">检查更新</button><span id="app-version" class="app-version"></span></div></footer>
+  </div>
+  <dialog id="room-picker" aria-labelledby="picker-title"><div class="dialog-heading"><h2 id="picker-title">选择直播间</h2><button type="button" class="text-button" id="close-picker">关闭</button></div><form id="search-form"><label class="sr-only" for="room-search">主播昵称、直播间 ID 或直播链接</label><div class="search-row"><input id="room-search" type="search" placeholder="主播昵称 / ID / 直播链接" autocomplete="off"><button type="submit" class="primary-button" id="search-submit">搜索</button></div></form><div class="room-filters" aria-label="主播列表"><button type="button" class="text-button" data-filter="live" aria-pressed="true">正在直播</button><button type="button" class="text-button" data-filter="recent" aria-pressed="false">最近连接</button><button type="button" class="text-button" data-filter="favorite" aria-pressed="false">收藏</button><button type="button" class="text-button" id="refresh-rooms">刷新</button></div><p class="search-status" id="search-status" role="status" aria-live="polite"></p><div class="room-results" id="room-results"></div><div class="dialog-footer"><span>列表来自直播监控，未收录可直接输入 ID 连接。</span></div></dialog>
+  <dialog id="diagnostic-dialog" aria-labelledby="diagnostic-title"><div class="dialog-heading"><h2 id="diagnostic-title">连接诊断</h2><button type="button" class="text-button" id="close-diagnostics">关闭</button></div><pre id="diagnostic-output" class="diagnostic-output"></pre><div class="dialog-footer"><button type="button" class="secondary-button" id="copy-diagnostics">复制诊断信息</button><p id="diagnostic-status" role="status"></p></div></dialog>
+  <dialog id="update-dialog" aria-labelledby="update-title"><div class="dialog-heading"><div class="update-heading-wrap"><h2 id="update-title">发现新版本</h2><span id="update-version-badge" class="update-badge"></span></div><button type="button" class="text-button" id="close-update">关闭</button></div><div class="update-body"><p id="update-meta" class="update-meta"></p><div id="update-notice" class="update-notice" hidden></div><ul id="update-notes" class="update-notes"></ul><div id="update-progress-wrap" class="update-progress-wrap" hidden><div class="update-progress-row"><span id="update-progress-label">正在下载…</span><span id="update-progress-value">0%</span></div><div class="update-progress-track"><progress id="update-progress-fill" class="update-progress-bar" max="100" value="0"></progress></div></div><p id="update-error" class="update-error" role="alert" hidden></p></div><div class="dialog-footer update-footer"><div class="update-primary-row"><button type="button" class="primary-button" id="update-primary">立即下载更新</button></div><div class="update-secondary-row"><button type="button" class="text-button" id="update-skip">跳过此版本</button><button type="button" class="text-button update-manual-link" id="update-manual">前往官网手动下载 ↗</button></div></div></dialog>
+  <script src="core.js"></script><script src="control.js"></script>
+</body></html>

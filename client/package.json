@@ -1,0 +1,26 @@
+{
+  "name": "binancesquarelivedm-client",
+  "version": "4.1.0",
+  "description": "币安广场直播弹幕助手桌面客户端（安全审计公开源码） · 芊羽Wing",
+  "author": {
+    "name": "芊羽Wing",
+    "url": "https://qianyuwing.com"
+  },
+  "homepage": "https://bnb.fm/dm",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qianyubtc/binancesquarelivedm.git"
+  },
+  "license": "SEE LICENSE IN ../LICENSE",
+  "private": true,
+  "main": "main.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "ws": "8.21.0"
+  },
+  "devDependencies": {
+    "electron": "45.2.1"
+  }
+}

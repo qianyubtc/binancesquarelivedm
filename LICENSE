@@ -1,0 +1,23 @@
+Source-Available Security Audit License (All Rights Reserved)
+源码可见安全审计许可声明（保留全部权利）
+
+Copyright (c) 2026 芊羽Wing (https://bnb.fm | https://qianyuwing.com)
+All Rights Reserved.
+
+1. 公开目的（Purpose）
+   本仓库公开「币安广场直播弹幕助手」桌面端客户端源码，唯一目的是供主播、观众及安全审查人员审阅代码、核验客户端零敏感权限、无后门、不收集任何币安账号凭据或私钥。本仓库不属于 OSI 定义的自由开源许可（如 MIT / Apache / GPL），不包含服务端数据采集与云端分发后端源码。
+
+2. 允许范围（Permitted Use）
+   您仅可出于个人学习、安全审计与完整性核验之目的浏览、下载并阅读本仓库代码。
+
+3. 明确禁止（Restrictions）
+   未经著作权人「芊羽Wing」事先书面授权，严禁任何个人或组织：
+   - 复制、修改、二次打包、重新编译分发或镜像本软件及本仓库代码；
+   - 将本代码或其衍生作品用于任何商业用途、竞品开发或公开再发布；
+   - 移除、篡改或隐匿本许可文件及各源码文件中的作者署名与版权声明。
+
+4. 免责声明（Disclaimer）
+   本软件按“现状”（AS IS）提供，不附带任何明示或暗示的担保。使用与下载请认准官方发布页 https://bnb.fm/dm 与 https://bnb.fm/tools/danmu。
+
+Contact / Author: 芊羽Wing
+Website: https://bnb.fm | https://qianyuwing.com
